@@ -106,7 +106,7 @@ class TestJSONAPIError(test.TestCase):
     def test_def_errdata(self):
         edata = [
             { "title": "Dr.",  "detail": "Tuesdays",      "source": "for fiber"},
-            { "title": "NoNo", "detail": "Don't do that", "source": "devil"},
+            { "title": "DOI 10.8888/goober.gurn: NoNo", "detail": "Don't do that", "source": "devil"},
             { "detail": "It's really bad", "source": "your mom" }
         ]
         je = dc.JSONAPIError(edata, "Not funny", 420)
@@ -116,8 +116,8 @@ class TestJSONAPIError(test.TestCase):
         self.assertEqual(je.edata[0]['title'], "Dr.")
 
         msg = je.message()
-        self.assertEqual(msg, "Dr.: Tuesdays (plus other errors)")
-        self.assertEqual(je.explain(), "DOI service error: Not funny (420)\nDetails:\n  Dr.: Tuesdays\n  NoNo: Don't do that\n  your mom: It's really bad")
+        self.assertEqual(msg, "for fiber: Dr.: Tuesdays (plus other errors)")
+        self.assertEqual(je.explain(), "DOI service error: Not funny (420)\nDetails:\n  for fiber: Dr.: Tuesdays\n  DOI 10.8888/goober.gurn: devil: NoNo: Don't do that\n  your mom: It's really bad")
 
 class TestDataCiteDOIClient(test.TestCase):
     defargs = { "publisher": "NIST", "url": "", "title": "", "special": "yes" }

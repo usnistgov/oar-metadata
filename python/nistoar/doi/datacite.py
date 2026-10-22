@@ -361,15 +361,21 @@ class JSONAPIError(object):
         return out
 
     def _format_error(self, error):
-        out = StringIO()
+        out = ''
         if 'title' in error:
-            out.write(error['title'])
+            out = error['title']
+            if error.get('source'):
+                doire = re.compile('^DOI \S+:')
+                m = doire.match(out)
+                if m:
+                    out = doire.sub(f'\g<0> {error["source"]}:', out)
+                else:
+                    out = f"{error['source']}: {out}"
         else:
-            out.write(error.get('source','(data)'))
-        if 'detail' in error and error['detail']:
-            out.write(": ")
-            out.write(str(error['detail']))
-        return out.getvalue()
+            out = error.get('source','(data)')
+        if error.get('detail'):
+            out += f": {str(error['detail'])}"
+        return out
 
     def explain(self):
         out = StringIO()
