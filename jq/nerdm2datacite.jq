@@ -235,7 +235,7 @@ def make_titles:
 # Output: year string
 #
 def get_year:
-    sub(":.*$"; "")
+    sub("-.*$"; "")
 ;
 
 # Create a datacite titles array from information in the NERDm resource
